@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Large/generated, not meant to be committed
+road_watch_app/model/*.pt
+dataset/
+runs/
+*.db
