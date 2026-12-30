@@ -71,7 +71,6 @@ def image_severity(result):
     label = "Low" if final < 0.33 else ("Medium" if final < 0.66 else "High")
     return final, label
 
-
 # ---------------------------------------------------------------------------
 # Database (same schema as the notebook's Section 8, so files are interchangeable)
 # ---------------------------------------------------------------------------
