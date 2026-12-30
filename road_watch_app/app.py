@@ -154,7 +154,7 @@ conn = get_connection()
 
 with st.sidebar:
     st.header("Settings")
-    conf_threshold = st.slider("Detection confidence threshold", 0.05, 0.95, 0.25, 0.05)
+    conf_threshold = st.slider("Detection confidence threshold", 0.01, 0.95, 0.05, 0.01)
     model_label = st.text_input("Model name (logged to DB)", value=os.path.splitext(os.path.basename(MODEL_PATH))[0])
     st.divider()
     st.subheader("Class severity weights")
@@ -166,9 +166,10 @@ uploaded_file = st.file_uploader("Upload a road photo", type=["jpg", "jpeg", "pn
 if uploaded_file is not None:
     image = Image.open(uploaded_file).convert("RGB")
     img_array = np.array(image)
+    img_array_bgr = cv2.cvtColor(img_array, cv2.COLOR_RGB2BGR)
 
     with st.spinner("Running detection..."):
-        results = model.predict(img_array, conf=conf_threshold, verbose=False)
+        results = model.predict(img_array_bgr, conf=conf_threshold, verbose=False)
         result = results[0]
 
     score, label = image_severity(result)
